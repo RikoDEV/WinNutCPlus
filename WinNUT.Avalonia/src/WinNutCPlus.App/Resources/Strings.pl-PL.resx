@@ -144,4 +144,41 @@
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>Masz najnowszą wersję</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Sprawdzanie aktualizacji nie powiodło się</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>Sprawdzanie aktualizacji…</value></data>
+  <data name="NavDashboard" xml:space="preserve"><value>Pulpit</value></data>
+  <data name="NavVariables" xml:space="preserve"><value>Zmienne</value></data>
+  <data name="NavGeneral" xml:space="preserve"><value>Ogólne</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>O programie</value></data>
+  <data name="SearchSettings" xml:space="preserve"><value>Szukaj ustawień</value></data>
+  <data name="SectionAuthentication" xml:space="preserve"><value>Uwierzytelnianie</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>Wygląd</value></data>
+  <data name="SectionStartup" xml:space="preserve"><value>Uruchamianie i zasobnik</value></data>
+  <data name="SectionLogging" xml:space="preserve"><value>Dziennik</value></data>
+  <data name="SectionTriggers" xml:space="preserve"><value>Kiedy wyłączyć</value></data>
+  <data name="SectionAction" xml:space="preserve"><value>Co się stanie</value></data>
+  <data name="DescNominalFrequency" xml:space="preserve"><value>Częstotliwość sieci w Hz (50 lub 60)</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>Procent</value></data>
+  <data name="AboutReportIssue" xml:space="preserve"><value>Zgłoś problem</value></data>
+  <data name="ButtonCheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Masz niezapisane zmiany</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="ButtonDiscard" xml:space="preserve"><value>Odrzuć</value></data>
+  <data name="VariablesNotConnected" xml:space="preserve"><value>Połącz się z UPS-em, aby przeglądać jego zmienne.</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Urządzenie</value></data>
+  <data name="ButtonOpenApp" xml:space="preserve"><value>Otwórz WinNutCPlus</value></data>
+  <data name="StopTypeShutdown" xml:space="preserve"><value>Zamknięcie</value></data>
+  <data name="StopTypeSuspend" xml:space="preserve"><value>Uśpienie</value></data>
+  <data name="StopTypeHibernate" xml:space="preserve"><value>Hibernacja</value></data>
+  <data name="BranchStable" xml:space="preserve"><value>Stabilna</value></data>
+  <data name="BranchPreRelease" xml:space="preserve"><value>Przedpremierowa</value></data>
+  <data name="LogLevelNotice" xml:space="preserve"><value>Informacje</value></data>
+  <data name="LogLevelWarning" xml:space="preserve"><value>Ostrzeżenia</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>Błędy</value></data>
+  <data name="LogLevelDebug" xml:space="preserve"><value>Debugowanie</value></data>
+  <data name="ValidationServerAddress" xml:space="preserve"><value>Adres serwera nie jest prawidłowym adresem IP ani nazwą hosta.</value></data>
+  <data name="ValidationPort" xml:space="preserve"><value>Port musi być z zakresu od 1 do 65535.</value></data>
+  <data name="ValidationVoltage" xml:space="preserve"><value>Wartości kalibracji napięcia muszą być z zakresu od 0 do 999.</value></data>
+  <data name="ValidationPercent" xml:space="preserve"><value>Wartości procentowe muszą być z zakresu od 0 do 100.</value></data>
+  <data name="ValidationRuntimeFloor" xml:space="preserve"><value>Próg czasu pracy musi być z zakresu od 0 do 3600 sekund.</value></data>
+  <data name="ValidationTimers" xml:space="preserve"><value>Czasy opóźnienia i odroczenia muszą być z zakresu od 1 do 3600 sekund.</value></data>
+  <data name="RuntimeUnavailable" xml:space="preserve"><value>niedostępny</value></data>
 </root>

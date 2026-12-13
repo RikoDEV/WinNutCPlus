@@ -1,11 +1,12 @@
 using System.Diagnostics;
 using Avalonia.Controls;
+using FluentAvalonia.UI.Windowing;
 using Avalonia.Input.Platform;
 using WinNutCPlus.Core.Logging;
 
 namespace WinNutCPlus.App.Views;
 
-public partial class CrashWindow : Window
+public partial class CrashWindow : FAAppWindow
 {
     private readonly string _report;
     private readonly string _dataDirectory;
@@ -13,6 +14,7 @@ public partial class CrashWindow : Window
     public CrashWindow()
     {
         InitializeComponent();
+        FluentWindow.Setup(this);
         _report = string.Empty;
         _dataDirectory = string.Empty;
     }

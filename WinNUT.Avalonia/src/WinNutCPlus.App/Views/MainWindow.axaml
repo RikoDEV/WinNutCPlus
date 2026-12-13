@@ -1,119 +1,92 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:WinNutCPlus.App.ViewModels"
-        xmlns:c="using:WinNutCPlus.App.Controls"
-        xmlns:loc="using:WinNutCPlus.App.Localization"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="760"
-        Width="760" Height="760" MinWidth="620" MinHeight="620"
-        x:Class="WinNutCPlus.App.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
-        Background="{DynamicResource WindowBgBrush}"
-        TransparencyLevelHint="None"
-        Title="WinNutCPlus">
+<win:FAAppWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:win="using:FluentAvalonia.UI.Windowing"
+                 xmlns:ui="using:FluentAvalonia.UI.Controls"
+                 xmlns:loc="using:WinNutCPlus.App.Localization"
+                 xmlns:pages="using:WinNutCPlus.App.Views.Pages"
+                 xmlns:vm="using:WinNutCPlus.App.ViewModels"
+                 x:Class="WinNutCPlus.App.Views.MainWindow"
+                 x:DataType="vm:MainWindowViewModel"
+                 Icon="avares://WinNutCPlus/Assets/Icons/WinNut.ico"
+                 Title="WinNutCPlus"
+                 Width="1000" Height="720"
+                 MinWidth="560" MinHeight="480"
+                 Background="Transparent"
+                 TransparencyLevelHint="Mica"
+                 WindowStartupLocation="CenterScreen">
 
-    <Design.DataContext>
-        <vm:MainWindowViewModel />
-    </Design.DataContext>
+    <!-- Lets the window's single backdrop show behind the whole page, pane and content alike. -->
+    <win:FAAppWindow.Resources>
+        <SolidColorBrush x:Key="NavigationViewContentBackground" Color="Transparent" />
+        <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="Transparent" />
+    </win:FAAppWindow.Resources>
 
-    <DockPanel Margin="20">
+    <Panel>
+        <Border Name="SolidSurface" Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" />
 
-        <!-- Header -->
-        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                <TextBlock Text="WinNutCPlus" Classes="h1" VerticalAlignment="Center" />
-                <Border Classes="pill" Background="{DynamicResource ControlBgBrush}" VerticalAlignment="Center">
-                    <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Ellipse Width="8" Height="8" Fill="{Binding StatusPillBrush}" VerticalAlignment="Center" />
-                        <TextBlock Text="{Binding StatusText}" FontSize="12.5" FontWeight="Medium"
-                                   Foreground="{Binding StatusPillBrush}" VerticalAlignment="Center" />
+        <Grid RowDefinitions="48,*,Auto">
+            <Grid ColumnDefinitions="Auto,*,Auto" Background="Transparent"
+                  WindowDecorationProperties.ElementRole="TitleBar">
+                <StackPanel Name="TitlePanel" Orientation="Horizontal" Spacing="12" Margin="16,0" VerticalAlignment="Center" IsHitTestVisible="False">
+                    <Image Source="avares://WinNutCPlus/Assets/Icons/WinNut.ico" Width="16" Height="16" />
+                    <TextBlock Text="WinNutCPlus" Classes="caption" VerticalAlignment="Center" />
+                </StackPanel>
+                <AutoCompleteBox Name="SearchBox" Grid.Column="1" MaxWidth="420" Margin="8,0" VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                                 FilterMode="Contains" MaxDropDownHeight="320"
+                                 PlaceholderText="{loc:Loc SearchSettings}" AutomationProperties.Name="{loc:Loc SearchSettings}"
+                                 WindowDecorationProperties.ElementRole="User" />
+                <Border Grid.Column="2" Width="140" />
+            </Grid>
+
+            <ui:FANavigationView Name="Nav" Grid.Row="1"
+                                 PaneDisplayMode="Auto"
+                                 CompactModeThresholdWidth="0"
+                                 ExpandedModeThresholdWidth="760"
+                                 OpenPaneLength="240"
+                                 IsSettingsVisible="False"
+                                 IsBackButtonVisible="False">
+                <ui:FANavigationView.MenuItems>
+                    <ui:FANavigationViewItem Tag="dashboard" Content="{loc:Loc NavDashboard}" />
+                    <ui:FANavigationViewItem Tag="variables" Content="{loc:Loc NavVariables}" />
+                    <ui:FANavigationViewItem Tag="connection" Content="{loc:Loc TabConnection}" />
+                    <ui:FANavigationViewItem Tag="calibration" Content="{loc:Loc TabCalibration}" />
+                    <ui:FANavigationViewItem Tag="shutdown" Content="{loc:Loc TabShutdown}" />
+                    <ui:FANavigationViewItem Tag="general" Content="{loc:Loc NavGeneral}" />
+                </ui:FANavigationView.MenuItems>
+                <ui:FANavigationView.FooterMenuItems>
+                    <ui:FANavigationViewItem Tag="about" Content="{loc:Loc NavAbout}" />
+                </ui:FANavigationView.FooterMenuItems>
+
+                <ScrollViewer Name="PageScroller">
+                    <!-- One centered column, as wide as Windows settings pages get. -->
+                    <Panel Name="PageHost" MaxWidth="1000" Margin="24,8,24,24">
+                        <pages:DashboardPage />
+                        <pages:VariablesPage IsVisible="False" />
+                        <pages:ConnectionPage IsVisible="False" />
+                        <pages:CalibrationPage IsVisible="False" />
+                        <pages:ShutdownPage IsVisible="False" />
+                        <pages:GeneralPage IsVisible="False" />
+                        <pages:AboutPage IsVisible="False" />
+                    </Panel>
+                </ScrollViewer>
+            </ui:FANavigationView>
+
+            <!-- Settings are applied on demand: a half-typed server address or threshold must not take effect. -->
+            <Border Name="SaveBar" Grid.Row="2" x:DataType="vm:PreferencesViewModel" IsVisible="False"
+                    Background="{DynamicResource LayerFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0"
+                    Padding="16,12">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{loc:Loc UnsavedChanges}" Classes="body" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding ValidationError}" Classes="caption critical" TextWrapping="Wrap"
+                                   IsVisible="{Binding ValidationError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                     </StackPanel>
-                </Border>
-            </StackPanel>
-
-            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4">
-                <Button Classes="icon" Content="&#xE768;" Command="{Binding ConnectCommand}" IsVisible="{Binding !IsConnected}"
-                        ToolTip.Tip="{loc:Loc ButtonConnect}" />
-                <Button Classes="icon" Content="&#xE71A;" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}"
-                        ToolTip.Tip="{loc:Loc ButtonDisconnect}" />
-                <Button Classes="icon" Content="&#xE8FD;" Command="{Binding OpenListVarCommand}"
-                        ToolTip.Tip="{loc:Loc ButtonVariables}" />
-                <Button Classes="icon" Content="&#xE895;" Command="{Binding CheckForUpdatesCommand}"
-                        ToolTip.Tip="{loc:Loc MenuCheckUpdates}" />
-                <Button Classes="icon" Content="&#xE713;" Command="{Binding OpenPreferencesCommand}"
-                        ToolTip.Tip="{loc:Loc ButtonPreferences}" />
-                <Button Classes="icon" Content="&#xE946;" Command="{Binding OpenAboutCommand}"
-                        ToolTip.Tip="{loc:Loc ButtonAbout}" />
-            </StackPanel>
-        </Grid>
-
-        <!-- Footer info strip -->
-        <Border DockPanel.Dock="Bottom" Classes="card" Margin="0,16,0,0">
-            <UniformGrid Columns="3">
-                <StackPanel Spacing="2">
-                    <TextBlock Text="{loc:Loc MainLabelManufacturer}" Classes="field-label" />
-                    <TextBlock Text="{Binding Manufacturer}" FontWeight="Medium" />
-                </StackPanel>
-                <StackPanel Spacing="2">
-                    <TextBlock Text="{loc:Loc MainLabelModel}" Classes="field-label" />
-                    <TextBlock Text="{Binding Model}" FontWeight="Medium" />
-                </StackPanel>
-                <StackPanel Spacing="2">
-                    <TextBlock Text="{loc:Loc MainLabelBatteryRuntime}" Classes="field-label" />
-                    <TextBlock Text="{Binding BatteryRuntimeText}" FontWeight="Medium" />
-                </StackPanel>
-            </UniformGrid>
-        </Border>
-
-        <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid RowDefinitions="Auto,16,Auto">
-
-            <!-- Gauges card -->
-            <Border Grid.Row="0" Classes="card">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="{loc:Loc MainSectionLiveReadings}" Classes="h2" Margin="0,0,0,8" />
-                    <UniformGrid Columns="3" Rows="2">
-                        <c:UpsGaugeControl Label="{loc:Loc GaugeInputV}" Value="{Binding InputVoltage}" Unit="V"
-                                            MinValue="{Binding InVMin}" MaxValue="{Binding InVMax}" />
-                        <c:UpsGaugeControl Label="{loc:Loc GaugeInputHz}" Value="{Binding InputFrequency}" Unit="Hz"
-                                            MinValue="{Binding InFMin}" MaxValue="{Binding InFMax}" />
-                        <c:UpsGaugeControl Label="{loc:Loc GaugeOutputV}" Value="{Binding OutputVoltage}" Unit="V"
-                                            MinValue="{Binding OutVMin}" MaxValue="{Binding OutVMax}" />
-                        <c:UpsGaugeControl Label="{loc:Loc GaugeBattery}" Value="{Binding BatteryCharge}" Unit="%"
-                                            MinValue="0" MaxValue="100" />
-                        <c:UpsGaugeControl Label="{loc:Loc GaugeLoadPower}" Value="{Binding Load}" Value2="{Binding OutputPower}"
-                                            Unit="%" Unit2="W" MinValue="0" MaxValue="100" />
-                        <c:UpsGaugeControl Label="{loc:Loc GaugeBatteryV}" Value="{Binding BatteryVoltage}" Unit="V"
-                                            MinValue="{Binding BattVMin}" MaxValue="{Binding BattVMax}" />
-                    </UniformGrid>
-                </DockPanel>
-            </Border>
-
-            <!-- History chart card -->
-            <Border Grid.Row="2" Classes="card">
-                <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="{loc:Loc MainSectionHistory}" Classes="h2" Margin="0,0,0,8" />
-                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="18" Margin="0,10,0,0">
-                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Fill="#4F7CFF" />
-                            <TextBlock Text="{loc:Loc GaugeLoadPower}" Classes="subtitle" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Fill="#22C55E" />
-                            <TextBlock Text="{loc:Loc GaugeBattery}" Classes="subtitle" />
-                        </StackPanel>
-                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Fill="#F59E0B" />
-                            <TextBlock Text="{loc:Loc GaugeInputV}" Classes="subtitle" />
-                        </StackPanel>
-                    </StackPanel>
-                    <c:UpsHistoryChartControl Samples="{Binding History}" Height="180"
-                                               InVMin="{Binding InVMin}" InVMax="{Binding InVMax}" />
-                </DockPanel>
+                    <Button Grid.Column="1" Content="{loc:Loc ButtonDiscard}" Command="{Binding DiscardCommand}" />
+                    <Button Grid.Column="2" Classes="accent" Content="{loc:Loc ButtonSave}" Command="{Binding SaveCommand}" />
+                </Grid>
             </Border>
         </Grid>
-        </ScrollViewer>
-    </DockPanel>
-
-</Window>
+    </Panel>
+</win:FAAppWindow>

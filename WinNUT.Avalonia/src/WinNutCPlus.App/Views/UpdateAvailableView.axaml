@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             x:Class="WinNutCPlus.App.Views.UpdateAvailableView"
+             x:DataType="vm:UpdateAvailableViewModel">
+
+    <StackPanel Spacing="12">
+        <TextBlock Text="{Binding ReleaseName}" Classes="body secondary" TextWrapping="Wrap" />
+
+        <Border Classes="card" Padding="0">
+            <ScrollViewer Padding="12" MaxHeight="260" HorizontalScrollBarVisibility="Disabled">
+                <ContentControl Name="ChangeLogHost" />
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Spacing="6" IsVisible="{Binding IsDownloading}">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{loc:Loc UpdateDownloading}" Classes="caption secondary" />
+                <TextBlock Grid.Column="1" Text="{Binding ProgressText}" Classes="caption secondary" />
+            </Grid>
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent}" MinWidth="0" />
+        </StackPanel>
+    </StackPanel>
+
+</UserControl>

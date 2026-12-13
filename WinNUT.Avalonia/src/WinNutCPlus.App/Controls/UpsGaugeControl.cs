@@ -6,7 +6,7 @@ namespace WinNutCPlus.App.Controls;
 
 /// <summary>
 /// A modern radial progress-ring gauge: a muted background track plus a colored progress arc
-/// (red→green along the filled length) with a large centered value readout — no needle, no
+/// in the system accent colour with a large centered value readout — no needle, no
 /// tick-mark clutter, just min/max shown subtly at the arc's ends. Replaces the original app's
 /// classic automotive-dial look (UPSVarGauge/AGaugeClassic) with a flatter, dashboard-style
 /// presentation while keeping the same data contract (Value/Value2, Min/MaxValue, Unit/Unit2,
@@ -82,7 +82,7 @@ public sealed class UpsGaugeControl : Control
 
     static UpsGaugeControl()
     {
-        AffectsRender<UpsGaugeControl>(ValueProperty, Value2Property, MinValueProperty, MaxValueProperty, UnitProperty, Unit2Property, LabelProperty, BoundsProperty);
+        AffectsRender<UpsGaugeControl>(ValueProperty, Value2Property, MinValueProperty, MaxValueProperty, UnitProperty, Unit2Property, LabelProperty, BoundsProperty, ThemeVariantScope.ActualThemeVariantProperty);
     }
 
     public UpsGaugeControl()
@@ -107,9 +107,9 @@ public sealed class UpsGaugeControl : Control
         if (max <= min) max = min + 1;
         var fraction = Math.Clamp((Value - min) / (max - min), 0, 1);
 
-        var trackBrush = GetBrush("SurfaceBorderBrush", new Color(255, 60, 62, 68));
-        var textPrimary = GetBrush("TextPrimaryBrush", Colors.White);
-        var textSecondary = GetBrush("TextSecondaryBrush", Color.Parse("#9AA0A8"));
+        var trackBrush = GetBrush("ControlStrokeColorSecondaryBrush", new Color(255, 60, 62, 68));
+        var textPrimary = GetBrush("TextFillColorPrimaryBrush", Colors.White);
+        var textSecondary = GetBrush("TextFillColorSecondaryBrush", Color.Parse("#9AA0A8"));
 
         DrawTrack(context, center, radius, thickness, trackBrush);
         if (fraction > 0)
@@ -123,7 +123,7 @@ public sealed class UpsGaugeControl : Control
 
     private IBrush GetBrush(string resourceKey, Color fallback)
     {
-        if (this.TryFindResource(resourceKey, out var value) && value is IBrush brush)
+        if (this.TryFindResource(resourceKey, ActualThemeVariant, out var value) && value is IBrush brush)
         {
             return brush;
         }
@@ -157,23 +157,9 @@ public sealed class UpsGaugeControl : Control
 
     private void DrawProgressArc(DrawingContext context, Point center, double radius, double thickness, double fraction)
     {
-        var sweep = SweepDeg * fraction;
-        var geometry = ArcGeometry(center, radius, StartAngleDeg, sweep);
-
-        var gradientBrush = new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(1, 0, RelativeUnit.Relative),
-            GradientStops =
-            {
-                new GradientStop(Color.Parse("#EF4444"), 0),
-                new GradientStop(Color.Parse("#F59E0B"), 0.5),
-                new GradientStop(Color.Parse("#22C55E"), 1),
-            },
-        };
-
-        var pen = new Pen(gradientBrush, thickness, lineCap: PenLineCap.Round);
-        context.DrawGeometry(null, pen, geometry);
+        var geometry = ArcGeometry(center, radius, StartAngleDeg, SweepDeg * fraction);
+        var accent = GetBrush("AccentFillColorDefaultBrush", Color.Parse("#4CA0F5"));
+        context.DrawGeometry(null, new Pen(accent, thickness, lineCap: PenLineCap.Round), geometry);
     }
 
     private void DrawEndLabels(DrawingContext context, Point center, double radius, double min, double max, IBrush brush)

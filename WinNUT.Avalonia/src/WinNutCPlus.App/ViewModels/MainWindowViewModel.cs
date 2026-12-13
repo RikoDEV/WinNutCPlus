@@ -27,22 +27,10 @@ public partial class MainWindowViewModel : ViewModelBase, IDisposable
     public AppHost Host => _host;
     public UpsDevice? CurrentDevice => _device;
 
-    public event Action? PreferencesRequested;
-    public event Action? AboutRequested;
-    public event Action? ListVarRequested;
     public event Action? CheckForUpdatesRequested;
 
     [RelayCommand]
     private void CheckForUpdates() => CheckForUpdatesRequested?.Invoke();
-
-    [RelayCommand]
-    private void OpenPreferences() => PreferencesRequested?.Invoke();
-
-    [RelayCommand]
-    private void OpenAbout() => AboutRequested?.Invoke();
-
-    [RelayCommand(CanExecute = nameof(IsConnected))]
-    private void OpenListVar() => ListVarRequested?.Invoke();
 
     /// <summary>Reconnects using the latest settings if currently connected — mirrors the
     /// original app's ResetUIState, called after the preferences window saves changes.</summary>
@@ -71,7 +59,6 @@ public partial class MainWindowViewModel : ViewModelBase, IDisposable
     }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(OpenListVarCommand))]
     private bool _isConnected;
 
     [ObservableProperty]
@@ -282,7 +269,7 @@ public partial class MainWindowViewModel : ViewModelBase, IDisposable
             BatteryVoltage = v.BattVoltage;
             BatteryRuntimeText = v.BattRuntime is >= 0 and <= 86400
                 ? TimeSpan.FromSeconds(v.BattRuntime).ToString(@"hh\:mm\:ss")
-                : "unavailable";
+                : Localize.Get("RuntimeUnavailable");
             Load = v.Load;
             OutputPower = v.OutputPower;
 

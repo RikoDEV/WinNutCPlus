@@ -1,5 +1,3 @@
-using Avalonia;
-using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using WinNutCPlus.App.Localization;
@@ -9,17 +7,15 @@ using WinNutCPlus.Core.Settings;
 namespace WinNutCPlus.App.ViewModels;
 
 /// <summary>
-/// Backs the preferences window's five tabs (Connection, Calibration, Miscellaneous, Shutdown,
-/// Update). Edits are held in-memory and only written back to <see cref="AppSettings"/> on
-/// Save/Apply — Cancel is always safe since the underlying settings object is never touched
-/// until then (matches the original Pref_Gui.vb behavior).
+/// Backs the settings pages. Edits are held in-memory and only written back to <see cref="AppSettings"/> on
+/// Save — Discard is always safe since the underlying settings object is never touched
+/// until then (as in the original Pref_Gui.vb).
 /// </summary>
 public partial class PreferencesViewModel : ViewModelBase
 {
     private readonly AppHost _host;
 
     public event Action? Saved;
-    public event Action? CloseRequested;
     /// <summary>Raised after Save() when the language selection actually changed, since most
     /// localized text is resolved once at window-construction time (LocExtension) and won't
     /// re-render live — the cleanest fix is restarting the process, not asking the user to do it
@@ -78,23 +74,6 @@ public partial class PreferencesViewModel : ViewModelBase
 
     [ObservableProperty] private bool _isModified;
     [ObservableProperty] private string? _validationError;
-
-    // --- Section navigation (custom nav list, not a TabControl — see PreferencesWindow.axaml) ---
-    [ObservableProperty] private int _selectedSectionIndex;
-    [ObservableProperty] private bool _isConnectionSection = true;
-    [ObservableProperty] private bool _isCalibrationSection;
-    [ObservableProperty] private bool _isMiscSection;
-    [ObservableProperty] private bool _isShutdownSection;
-    [ObservableProperty] private bool _isUpdateSection;
-
-    partial void OnSelectedSectionIndexChanged(int value)
-    {
-        IsConnectionSection = value == 0;
-        IsCalibrationSection = value == 1;
-        IsMiscSection = value == 2;
-        IsShutdownSection = value == 3;
-        IsUpdateSection = value == 4;
-    }
 
     public PreferencesViewModel() : this(new AppHost(Array.Empty<string>())) { }
 
@@ -195,39 +174,39 @@ public partial class PreferencesViewModel : ViewModelBase
     {
         if (!SettingsValidation.IsValidHost(ServerAddress))
         {
-            ValidationError = "Server address is not a valid IP address or hostname.";
+            ValidationError = Localize.Get("ValidationServerAddress");
             return false;
         }
 
         if (!SettingsValidation.IsValidPort(ServerPort))
         {
-            ValidationError = "Port must be between 1 and 65535.";
+            ValidationError = Localize.Get("ValidationPort");
             return false;
         }
 
         if (!SettingsValidation.IsValidVoltage(VoltInMin) || !SettingsValidation.IsValidVoltage(VoltInMax) ||
             !SettingsValidation.IsValidVoltage(VoltOutMin) || !SettingsValidation.IsValidVoltage(VoltOutMax))
         {
-            ValidationError = "Voltage calibration values must be between 0 and 999.";
+            ValidationError = Localize.Get("ValidationVoltage");
             return false;
         }
 
         if (!SettingsValidation.IsValidPercent(FreqInMin) || !SettingsValidation.IsValidPercent(BattChargeFloor))
         {
-            ValidationError = "Percentage values must be between 0 and 100.";
+            ValidationError = Localize.Get("ValidationPercent");
             return false;
         }
 
         if (!SettingsValidation.IsValidRuntimeFloor(RuntimeFloorSec))
         {
-            ValidationError = "Runtime floor must be between 0 and 3600 seconds.";
+            ValidationError = Localize.Get("ValidationRuntimeFloor");
             return false;
         }
 
         if (!SettingsValidation.IsValidTimerSeconds(StopDelaySec) ||
             (UserExtendStopTimer && !SettingsValidation.IsValidTimerSeconds(ExtendDelaySec)))
         {
-            ValidationError = "Delay/grace timers must be between 1 and 3600 seconds.";
+            ValidationError = Localize.Get("ValidationTimers");
             return false;
         }
 
@@ -263,15 +242,7 @@ public partial class PreferencesViewModel : ViewModelBase
         s.LG_Language = LanguageIndex;
         s.LG_Theme = ThemeMode;
         AppHost.ApplyLanguageSetting(LanguageIndex);
-        if (Application.Current is { } app)
-        {
-            app.RequestedThemeVariant = ThemeMode switch
-            {
-                1 => ThemeVariant.Light,
-                2 => ThemeVariant.Dark,
-                _ => ThemeVariant.Default,
-            };
-        }
+        ThemeService.Apply(ThemeMode);
 
         s.MinimizeToTray = MinimizeToTray;
         s.MinimizeOnStart = MinimizeOnStart;
@@ -310,21 +281,10 @@ public partial class PreferencesViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void Ok()
+    private void Discard()
     {
-        if (IsModified)
-        {
-            Save();
-            if (ValidationError is not null) return;
-        }
-
-        CloseRequested?.Invoke();
-    }
-
-    [RelayCommand]
-    private void Cancel()
-    {
-        CloseRequested?.Invoke();
+        LoadFromSettings();
+        ValidationError = null;
     }
 
     private static void SetStartWithWindows(bool enabled)

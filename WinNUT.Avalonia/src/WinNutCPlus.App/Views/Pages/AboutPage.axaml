@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             xmlns:pages="using:WinNutCPlus.App.Views.Pages"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             x:Class="WinNutCPlus.App.Views.Pages.AboutPage"
+             x:DataType="vm:PreferencesViewModel">
+    <StackPanel Spacing="4">
+        <TextBlock Text="{loc:Loc NavAbout}" Classes="title" Margin="0,0,0,8" />
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20" Margin="0,4">
+            <Border Classes="card" Width="112" Height="112" VerticalAlignment="Top">
+                <Image Source="avares://WinNutCPlus/Assets/Icons/WinNut.ico" Width="56" Height="56" />
+            </Border>
+            <StackPanel Grid.Column="1" Spacing="8">
+                <TextBlock Text="WinNutCPlus" Classes="subtitle" />
+                <TextBlock Name="VersionText" Classes="body secondary" />
+                <TextBlock Text="{loc:Loc AboutDescription}" Classes="body secondary" TextWrapping="Wrap" />
+                <WrapPanel>
+                    <HyperlinkButton Content="GitHub" NavigateUri="https://github.com/RikoDEV/WinNutCPlus" />
+                    <HyperlinkButton Content="{loc:Loc AboutReportIssue}" NavigateUri="https://github.com/RikoDEV/WinNutCPlus/issues" />
+                </WrapPanel>
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="{loc:Loc TabUpdate}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldCheckUpdateAtStart}" IconSource="{pages:Glyph &#xE895;}" IsExpanded="True">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding CheckAtStart}" AutomationProperties.Name="{loc:Loc FieldCheckUpdateAtStart}" />
+            </ui:FASettingsExpander.Footer>
+            <ui:FASettingsExpanderItem Content="{loc:Loc FieldUpdateDelay}" IsEnabled="{Binding CheckAtStart}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <ComboBox SelectedIndex="{Binding AutoCheckDelay}" AutomationProperties.Name="{loc:Loc FieldUpdateDelay}"><ComboBoxItem Content="{loc:Loc UpdateIntervalDaily}" /><ComboBoxItem Content="{loc:Loc UpdateIntervalWeekly}" /><ComboBoxItem Content="{loc:Loc UpdateIntervalMonthly}" /></ComboBox>
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc FieldUpdateBranch}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <ComboBox SelectedIndex="{Binding Branch}" AutomationProperties.Name="{loc:Loc FieldUpdateBranch}"><ComboBoxItem Content="{loc:Loc BranchStable}" /><ComboBoxItem Content="{loc:Loc BranchPreRelease}" /></ComboBox>
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc MenuCheckUpdates}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <Button Name="CheckNowButton" Classes="accent" Content="{loc:Loc ButtonCheckNow}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+        <StackPanel Margin="0,16,0,0" Spacing="2">
+            <TextBlock Text="{loc:Loc AboutCopyright1}" Classes="caption tertiary" TextWrapping="Wrap" />
+            <TextBlock Text="{loc:Loc AboutCopyright2}" Classes="caption tertiary" TextWrapping="Wrap" />
+            <TextBlock Text="{loc:Loc AboutCopyright3}" Classes="caption tertiary" TextWrapping="Wrap" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

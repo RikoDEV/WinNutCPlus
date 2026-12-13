@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             xmlns:pages="using:WinNutCPlus.App.Views.Pages"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             x:Class="WinNutCPlus.App.Views.Pages.ConnectionPage"
+             x:DataType="vm:PreferencesViewModel">
+    <StackPanel Spacing="4">
+        <TextBlock Text="{loc:Loc TabConnection}" Classes="title" Margin="0,0,0,8" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldNutHost}" IconSource="{pages:Glyph &#xE968;}">
+            <ui:FASettingsExpander.Footer>
+                <TextBox Classes="setting" Text="{Binding ServerAddress}" AutomationProperties.Name="{loc:Loc FieldNutHost}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldNutPort}" IconSource="{pages:Glyph &#xE839;}">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown Value="{Binding ServerPort}" Minimum="1" Maximum="65535" FormatString="0" AutomationProperties.Name="{loc:Loc FieldNutPort}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldUpsName}" IconSource="{pages:Glyph &#xE945;}">
+            <ui:FASettingsExpander.Footer>
+                <TextBox Classes="setting" Text="{Binding UpsName}" AutomationProperties.Name="{loc:Loc FieldUpsName}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldPollingInterval}" Description="{loc:Loc PollingSeconds}" IconSource="{pages:Glyph &#xE916;}">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown Value="{Binding PollIntervalSeconds}" Minimum="0.1" Maximum="60" FormatString="0.0" AutomationProperties.Name="{loc:Loc FieldPollingInterval}" Increment="0.1" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldAutoReconnect}" IconSource="{pages:Glyph &#xE72C;}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding AutoReconnect}" AutomationProperties.Name="{loc:Loc FieldAutoReconnect}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <TextBlock Text="{loc:Loc SectionAuthentication}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldLogin}" Description="{loc:Loc LoginCredentialsHint}" IconSource="{pages:Glyph &#xE77B;}">
+            <ui:FASettingsExpander.Footer>
+                <TextBox Classes="setting" Text="{Binding Login}" AutomationProperties.Name="{loc:Loc FieldLogin}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldPassword}" IconSource="{pages:Glyph &#xE72E;}">
+            <ui:FASettingsExpander.Footer>
+                <TextBox Classes="setting" Text="{Binding Password}" AutomationProperties.Name="{loc:Loc FieldPassword}" PasswordChar="&#x2022;" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+    </StackPanel>
+</UserControl>

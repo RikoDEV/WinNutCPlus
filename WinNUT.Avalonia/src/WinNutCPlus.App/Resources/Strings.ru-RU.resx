@@ -144,4 +144,41 @@
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>У вас установлена последняя версия</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>Проверка обновлений…</value></data>
+  <data name="NavDashboard" xml:space="preserve"><value>Панель мониторинга</value></data>
+  <data name="NavVariables" xml:space="preserve"><value>Переменные</value></data>
+  <data name="NavGeneral" xml:space="preserve"><value>Общие</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>О программе</value></data>
+  <data name="SearchSettings" xml:space="preserve"><value>Поиск настроек</value></data>
+  <data name="SectionAuthentication" xml:space="preserve"><value>Проверка подлинности</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>Внешний вид</value></data>
+  <data name="SectionStartup" xml:space="preserve"><value>Запуск и область уведомлений</value></data>
+  <data name="SectionLogging" xml:space="preserve"><value>Журнал</value></data>
+  <data name="SectionTriggers" xml:space="preserve"><value>Когда выключать</value></data>
+  <data name="SectionAction" xml:space="preserve"><value>Что произойдёт</value></data>
+  <data name="DescNominalFrequency" xml:space="preserve"><value>Частота сети в Гц (50 или 60)</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>Проценты</value></data>
+  <data name="AboutReportIssue" xml:space="preserve"><value>Сообщить о проблеме</value></data>
+  <data name="ButtonCheckNow" xml:space="preserve"><value>Проверить</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Есть несохранённые изменения</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="ButtonDiscard" xml:space="preserve"><value>Отменить</value></data>
+  <data name="VariablesNotConnected" xml:space="preserve"><value>Подключитесь к ИБП, чтобы просмотреть переменные.</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>Устройство</value></data>
+  <data name="ButtonOpenApp" xml:space="preserve"><value>Открыть WinNutCPlus</value></data>
+  <data name="StopTypeShutdown" xml:space="preserve"><value>Завершение работы</value></data>
+  <data name="StopTypeSuspend" xml:space="preserve"><value>Спящий режим</value></data>
+  <data name="StopTypeHibernate" xml:space="preserve"><value>Гибернация</value></data>
+  <data name="BranchStable" xml:space="preserve"><value>Стабильная</value></data>
+  <data name="BranchPreRelease" xml:space="preserve"><value>Предварительная</value></data>
+  <data name="LogLevelNotice" xml:space="preserve"><value>Уведомления</value></data>
+  <data name="LogLevelWarning" xml:space="preserve"><value>Предупреждения</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>Ошибки</value></data>
+  <data name="LogLevelDebug" xml:space="preserve"><value>Отладка</value></data>
+  <data name="ValidationServerAddress" xml:space="preserve"><value>Адрес сервера не является допустимым IP-адресом или именем узла.</value></data>
+  <data name="ValidationPort" xml:space="preserve"><value>Порт должен быть от 1 до 65535.</value></data>
+  <data name="ValidationVoltage" xml:space="preserve"><value>Значения калибровки напряжения должны быть от 0 до 999.</value></data>
+  <data name="ValidationPercent" xml:space="preserve"><value>Процентные значения должны быть от 0 до 100.</value></data>
+  <data name="ValidationRuntimeFloor" xml:space="preserve"><value>Порог времени работы должен быть от 0 до 3600 секунд.</value></data>
+  <data name="ValidationTimers" xml:space="preserve"><value>Таймеры задержки и отсрочки должны быть от 1 до 3600 секунд.</value></data>
+  <data name="RuntimeUnavailable" xml:space="preserve"><value>недоступно</value></data>
 </root>

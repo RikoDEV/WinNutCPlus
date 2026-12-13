@@ -144,4 +144,41 @@
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>您已是最新版本</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>更新检查失败</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>正在检查更新…</value></data>
+  <data name="NavDashboard" xml:space="preserve"><value>仪表板</value></data>
+  <data name="NavVariables" xml:space="preserve"><value>变量</value></data>
+  <data name="NavGeneral" xml:space="preserve"><value>常规</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>关于</value></data>
+  <data name="SearchSettings" xml:space="preserve"><value>搜索设置</value></data>
+  <data name="SectionAuthentication" xml:space="preserve"><value>身份验证</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>外观</value></data>
+  <data name="SectionStartup" xml:space="preserve"><value>启动和托盘</value></data>
+  <data name="SectionLogging" xml:space="preserve"><value>日志</value></data>
+  <data name="SectionTriggers" xml:space="preserve"><value>何时关机</value></data>
+  <data name="SectionAction" xml:space="preserve"><value>执行操作</value></data>
+  <data name="DescNominalFrequency" xml:space="preserve"><value>市电频率（Hz，50 或 60）</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>百分比</value></data>
+  <data name="AboutReportIssue" xml:space="preserve"><value>报告问题</value></data>
+  <data name="ButtonCheckNow" xml:space="preserve"><value>立即检查</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>有未保存的更改</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>保存</value></data>
+  <data name="ButtonDiscard" xml:space="preserve"><value>放弃</value></data>
+  <data name="VariablesNotConnected" xml:space="preserve"><value>连接 UPS 后即可浏览变量。</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>设备</value></data>
+  <data name="ButtonOpenApp" xml:space="preserve"><value>打开 WinNutCPlus</value></data>
+  <data name="StopTypeShutdown" xml:space="preserve"><value>关机</value></data>
+  <data name="StopTypeSuspend" xml:space="preserve"><value>睡眠</value></data>
+  <data name="StopTypeHibernate" xml:space="preserve"><value>休眠</value></data>
+  <data name="BranchStable" xml:space="preserve"><value>稳定版</value></data>
+  <data name="BranchPreRelease" xml:space="preserve"><value>预发布版</value></data>
+  <data name="LogLevelNotice" xml:space="preserve"><value>通知</value></data>
+  <data name="LogLevelWarning" xml:space="preserve"><value>警告</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>错误</value></data>
+  <data name="LogLevelDebug" xml:space="preserve"><value>调试</value></data>
+  <data name="ValidationServerAddress" xml:space="preserve"><value>服务器地址不是有效的 IP 地址或主机名。</value></data>
+  <data name="ValidationPort" xml:space="preserve"><value>端口必须在 1 到 65535 之间。</value></data>
+  <data name="ValidationVoltage" xml:space="preserve"><value>电压校准值必须在 0 到 999 之间。</value></data>
+  <data name="ValidationPercent" xml:space="preserve"><value>百分比值必须在 0 到 100 之间。</value></data>
+  <data name="ValidationRuntimeFloor" xml:space="preserve"><value>续航时间下限必须在 0 到 3600 秒之间。</value></data>
+  <data name="ValidationTimers" xml:space="preserve"><value>延迟和宽限计时器必须在 1 到 3600 秒之间。</value></data>
+  <data name="RuntimeUnavailable" xml:space="preserve"><value>不可用</value></data>
 </root>

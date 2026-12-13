@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             xmlns:pages="using:WinNutCPlus.App.Views.Pages"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             x:Class="WinNutCPlus.App.Views.Pages.GeneralPage"
+             x:DataType="vm:PreferencesViewModel">
+    <StackPanel Spacing="4">
+        <TextBlock Text="{loc:Loc NavGeneral}" Classes="title" Margin="0,0,0,8" />
+        <TextBlock Text="{loc:Loc SectionAppearance}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldTheme}" IconSource="{pages:Glyph &#xE790;}">
+            <ui:FASettingsExpander.Footer>
+                <ComboBox SelectedIndex="{Binding ThemeMode}" AutomationProperties.Name="{loc:Loc FieldTheme}"><ComboBoxItem Content="{loc:Loc ThemeSystem}" /><ComboBoxItem Content="{loc:Loc ThemeLight}" /><ComboBoxItem Content="{loc:Loc ThemeDark}" /></ComboBox>
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldLanguage}" Description="{loc:Loc FieldLanguageRestartNote}" IconSource="{pages:Glyph &#xE774;}">
+            <ui:FASettingsExpander.Footer>
+                <ComboBox ItemsSource="{Binding AvailableLanguageNames}" SelectedIndex="{Binding LanguageIndex}" AutomationProperties.Name="{loc:Loc FieldLanguage}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <TextBlock Text="{loc:Loc SectionStartup}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldStartWithWindows}" IconSource="{pages:Glyph &#xE7E8;}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding StartWithWindows}" AutomationProperties.Name="{loc:Loc FieldStartWithWindows}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldMinimizeToTray}" IconSource="{pages:Glyph &#xE921;}" IsExpanded="True">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding MinimizeToTray}" AutomationProperties.Name="{loc:Loc FieldMinimizeToTray}" />
+            </ui:FASettingsExpander.Footer>
+            <ui:FASettingsExpanderItem Content="{loc:Loc FieldStartMinimized}" IsEnabled="{Binding MinimizeToTray}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <ToggleSwitch IsChecked="{Binding MinimizeOnStart}" AutomationProperties.Name="{loc:Loc FieldStartMinimized}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc FieldCloseToTray}" IsEnabled="{Binding MinimizeToTray}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <ToggleSwitch IsChecked="{Binding CloseToTray}" AutomationProperties.Name="{loc:Loc FieldCloseToTray}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+        <TextBlock Text="{loc:Loc SectionLogging}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldCreateLogFile}" IconSource="{pages:Glyph &#xE8A5;}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding LogToFile}" AutomationProperties.Name="{loc:Loc FieldCreateLogFile}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldLogLevel}" IconSource="{pages:Glyph &#xE9D9;}">
+            <ui:FASettingsExpander.Footer>
+                <ComboBox SelectedIndex="{Binding LogLevel}" AutomationProperties.Name="{loc:Loc FieldLogLevel}"><ComboBoxItem Content="{loc:Loc LogLevelNotice}" /><ComboBoxItem Content="{loc:Loc LogLevelWarning}" /><ComboBoxItem Content="{loc:Loc LogLevelError}" /><ComboBoxItem Content="{loc:Loc LogLevelDebug}" /></ComboBox>
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+    </StackPanel>
+</UserControl>
