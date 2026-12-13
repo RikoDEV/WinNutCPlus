@@ -161,4 +161,5 @@
   <data name="UpdateDownloading" xml:space="preserve"><value>Downloading update...</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>You're up to date</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Update check failed</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking for updates…</value></data>
 </root>

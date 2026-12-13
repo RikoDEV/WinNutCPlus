@@ -143,4 +143,5 @@
   <data name="UpdateDownloading" xml:space="preserve"><value>正在下載更新...</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>您已是最新版本</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>更新檢查失敗</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>正在檢查更新…</value></data>
 </root>
