@@ -131,68 +131,90 @@ public partial class App : Application
         window.Show();
     }
 
-    private bool _manualUpdateCheckPending;
+    private UpdateStatusWindow? _updateStatusWindow;
+    private UpdateAvailableWindow? _updateAvailableWindow;
 
     private void SetupUpdateChecker(MainWindowViewModel mainViewModel)
     {
-        var checker = _host!.UpdateChecker;
+        mainViewModel.CheckForUpdatesRequested += async () => await CheckForUpdatesAsync(manual: true);
 
-        checker.UpdateCheckCompleted += result =>
-        {
-            _host.Settings.UP_LastCheck = DateTime.Now;
-            _host.SettingsStore.Save();
-
-            var wasManual = _manualUpdateCheckPending;
-            _manualUpdateCheckPending = false;
-
-            if (result.Error is not null)
-            {
-                _host.LogFile.LogTracing("No update found or update check failed.", Core.Models.LogLevel.Notice, this);
-                if (wasManual) ToastService.Send("WinNutCPlus", Localize.Get("UpdateCheckFailed"));
-                return;
-            }
-
-            if (result.LatestRelease is null || !IsNewerVersion(result.LatestRelease.TagName))
-            {
-                _host.LogFile.LogTracing("No newer version available.", Core.Models.LogLevel.Notice, this);
-                if (wasManual) ToastService.Send("WinNutCPlus", Localize.Get("UpdateNoneAvailable"));
-                return;
-            }
-
-            if (result.LatestReleaseAsset is null)
-            {
-                _host.LogFile.LogTracing("Latest release has no installer asset.", Core.Models.LogLevel.Error, this);
-                if (wasManual) ToastService.Send("WinNutCPlus", Localize.Get("UpdateCheckFailed"));
-                return;
-            }
-
-            Dispatcher.UIThread.Post(() =>
-            {
-                var vm = new UpdateAvailableViewModel(checker, result.LatestRelease, result.LatestReleaseAsset);
-                new UpdateAvailableWindow(vm).Show();
-            });
-        };
-
-        mainViewModel.CheckForUpdatesRequested += async () =>
-        {
-            _manualUpdateCheckPending = true;
-            await checker.BeginUpdateCheckAsync(_host.Settings.UP_Branch == 1);
-        };
-
-        if (_host.Settings.UP_CheckAtStart &&
+        if (_host!.Settings.UP_CheckAtStart &&
             UpdateChecker.UpdateCheckDelayPassed(_host.Settings.UP_AutoChkDelay, _host.Settings.UP_LastCheck))
         {
-            Dispatcher.UIThread.Post(async () => await checker.BeginUpdateCheckAsync(_host.Settings.UP_Branch == 1));
+            Dispatcher.UIThread.Post(async () => await CheckForUpdatesAsync(manual: false));
         }
     }
+
+    /// <summary>
+    /// A manual check reports progress and its outcome in a window. Toasts aren't enough there:
+    /// Windows can suppress them, which makes the button look dead. The startup check stays silent
+    /// unless there is an update to offer.
+    /// </summary>
+    private async Task CheckForUpdatesAsync(bool manual)
+    {
+        UpdateStatusWindow? status = null;
+        if (manual)
+        {
+            if (_updateStatusWindow is not null)
+            {
+                _updateStatusWindow.Activate();
+                return;
+            }
+
+            status = _updateStatusWindow = new UpdateStatusWindow();
+            status.Closed += (_, _) => _updateStatusWindow = null;
+            status.Show();
+        }
+
+        var checker = _host!.UpdateChecker;
+        var result = await checker.CheckForUpdatesAsync(_host.Settings.UP_Branch == 1);
+
+        _host.Settings.UP_LastCheck = DateTime.Now;
+        _host.SettingsStore.Save();
+
+        if (result.Error is not null)
+        {
+            _host.LogFile.LogTracing("Update check failed.", Core.Models.LogLevel.Notice, this);
+            status?.ShowResult(Localize.Get("UpdateCheckFailed"), result.Error.Message);
+            return;
+        }
+
+        if (result.LatestRelease is null || !IsNewerVersion(result.LatestRelease.TagName))
+        {
+            _host.LogFile.LogTracing("No newer version available.", Core.Models.LogLevel.Notice, this);
+            status?.ShowResult(Localize.Get("UpdateNoneAvailable"), $"WinNutCPlus {CurrentVersion.ToString(3)}");
+            return;
+        }
+
+        if (result.LatestReleaseAsset is null)
+        {
+            _host.LogFile.LogTracing("Latest release has no installer asset.", Core.Models.LogLevel.Error, this);
+            status?.ShowResult(Localize.Get("UpdateCheckFailed"), result.LatestRelease.HtmlUrl);
+            return;
+        }
+
+        status?.Close();
+
+        if (_updateAvailableWindow is null)
+        {
+            var vm = new UpdateAvailableViewModel(checker, result.LatestRelease, result.LatestReleaseAsset);
+            _updateAvailableWindow = new UpdateAvailableWindow(vm);
+            _updateAvailableWindow.Closed += (_, _) => _updateAvailableWindow = null;
+            _updateAvailableWindow.Show();
+        }
+
+        _updateAvailableWindow.Activate();
+    }
+
+    private static Version CurrentVersion =>
+        Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 1, 0);
 
     private static bool IsNewerVersion(string tagName)
     {
         try
         {
             var latest = new Version(tagName.TrimStart('v', 'V'));
-            var current = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 1, 0);
-            return latest > current;
+            return latest > CurrentVersion;
         }
         catch (FormatException)
         {
@@ -266,6 +288,10 @@ public partial class App : Application
         };
 
         mainWindow.Icon = IconProvider.BaseAppIcon;
+
+        // Required since Avalonia 12.2: a TrayIcon that isn't registered with the application
+        // is never added to the notification area.
+        TrayIcon.SetIcons(this, new TrayIcons { _trayIcon });
 
         var showItem = new NativeMenuItem(Localize.Get("MainShowWindow"));
         showItem.Click += (_, _) => RestoreMainWindow(mainWindow);

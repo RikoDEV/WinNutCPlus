@@ -143,4 +143,5 @@
   <data name="UpdateDownloading" xml:space="preserve"><value>Lade Update herunter...</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>Sie sind auf dem neuesten Stand</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Update-Prüfung fehlgeschlagen</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Suche nach Updates…</value></data>
 </root>

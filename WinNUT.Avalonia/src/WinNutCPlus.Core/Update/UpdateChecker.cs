@@ -31,7 +31,6 @@ public sealed class UpdateChecker
     private readonly Logger _logFile;
     private readonly GitHubClient _client = new(new ProductHeaderValue(RepositoryOwner));
 
-    public event Action<UpdateCheckResult>? UpdateCheckCompleted;
     public event Action<UpdateDownloadProgress>? UpdateDownloadProgressChanged;
     public event Action<string>? UpdateDownloadCompleted;
 
@@ -40,7 +39,7 @@ public sealed class UpdateChecker
         _logFile = logFile;
     }
 
-    public async Task BeginUpdateCheckAsync(bool acceptPreRelease)
+    public async Task<UpdateCheckResult> CheckForUpdatesAsync(bool acceptPreRelease)
     {
         try
         {
@@ -49,18 +48,17 @@ public sealed class UpdateChecker
 
             if (match is null)
             {
-                UpdateCheckCompleted?.Invoke(new UpdateCheckResult());
-                return;
+                return new UpdateCheckResult();
             }
 
             var asset = SelectInstallerAsset(match.Assets, RuntimeInformation.ProcessArchitecture);
 
-            UpdateCheckCompleted?.Invoke(new UpdateCheckResult { LatestRelease = match, LatestReleaseAsset = asset });
+            return new UpdateCheckResult { LatestRelease = match, LatestReleaseAsset = asset };
         }
         catch (Exception ex)
         {
             _logFile.LogException(ex, this);
-            UpdateCheckCompleted?.Invoke(new UpdateCheckResult { Error = ex });
+            return new UpdateCheckResult { Error = ex };
         }
     }
 

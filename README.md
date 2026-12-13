@@ -2,7 +2,7 @@
 
 ___
 
-WinNutCPlus is a modern Windows desktop client for connecting to a [Network UPS Tools](https://networkupstools.org/) (NUT) monitoring server. It's a full rewrite of the original WinNUT-Client on Avalonia UI + .NET 8.
+WinNutCPlus is a modern Windows desktop client for connecting to a [Network UPS Tools](https://networkupstools.org/) (NUT) monitoring server. It's a full rewrite of the original WinNUT-Client on Avalonia UI + .NET 10.
 
 - 📈 Monitor important values of your UPS like voltage, load, and power consumption
 - 🌩️ Receive notifications for abnormal power conditions (power outage)
@@ -52,7 +52,7 @@ WinNUT.Avalonia/
   installer/               # Inno Setup script
 ```
 
-Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```
 dotnet build WinNUT.Avalonia/src/WinNutCPlus.App/WinNutCPlus.App.csproj

@@ -143,4 +143,5 @@
   <data name="UpdateDownloading" xml:space="preserve"><value>Загрузка обновления...</value></data>
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>У вас установлена последняя версия</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>Не удалось проверить обновления</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Проверка обновлений…</value></data>
 </root>
