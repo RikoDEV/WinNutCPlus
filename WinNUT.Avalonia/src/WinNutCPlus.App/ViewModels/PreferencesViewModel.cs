@@ -62,6 +62,7 @@ public partial class PreferencesViewModel : ViewModelBase
     [ObservableProperty] private int _runtimeFloorSec = 120;
     [ObservableProperty] private bool _immediateStop;
     [ObservableProperty] private bool _respectFsd;
+    [ObservableProperty] private bool _respectLb;
     [ObservableProperty] private int _stopType;
     [ObservableProperty] private int _stopDelaySec = 15;
     [ObservableProperty] private bool _userExtendStopTimer;
@@ -122,6 +123,7 @@ public partial class PreferencesViewModel : ViewModelBase
         RuntimeFloorSec = s.PW_RuntimeFloor;
         ImmediateStop = s.PW_Immediate;
         RespectFsd = s.PW_RespectFSD;
+        RespectLb = s.PW_RespectLB;
         StopType = s.PW_StopType;
         StopDelaySec = s.PW_StopDelaySec;
         UserExtendStopTimer = s.PW_UserExtendStopTimer;
@@ -162,6 +164,7 @@ public partial class PreferencesViewModel : ViewModelBase
     partial void OnRuntimeFloorSecChanged(int value) => IsModified = true;
     partial void OnImmediateStopChanged(bool value) => IsModified = true;
     partial void OnRespectFsdChanged(bool value) => IsModified = true;
+    partial void OnRespectLbChanged(bool value) => IsModified = true;
     partial void OnStopTypeChanged(int value) => IsModified = true;
     partial void OnStopDelaySecChanged(int value) => IsModified = true;
     partial void OnUserExtendStopTimerChanged(bool value) => IsModified = true;
@@ -256,6 +259,7 @@ public partial class PreferencesViewModel : ViewModelBase
         s.PW_RuntimeFloor = RuntimeFloorSec;
         s.PW_Immediate = ImmediateStop;
         s.PW_RespectFSD = RespectFsd;
+        s.PW_RespectLB = RespectLb;
         s.PW_StopType = StopType;
         s.PW_StopDelaySec = StopDelaySec;
         s.PW_UserExtendStopTimer = UserExtendStopTimer;

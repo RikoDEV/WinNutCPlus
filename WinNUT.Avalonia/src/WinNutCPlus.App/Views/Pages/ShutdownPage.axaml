@@ -19,6 +19,11 @@
                 <NumericUpDown Value="{Binding RuntimeFloorSec}" Minimum="0" Maximum="3600" FormatString="0" AutomationProperties.Name="{loc:Loc FieldBattLimitTime}" />
             </ui:FASettingsExpander.Footer>
         </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldRespectLb}" IconSource="{pages:Glyph &#xE7BA;}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding RespectLb}" AutomationProperties.Name="{loc:Loc FieldRespectLb}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
         <ui:FASettingsExpander Header="{loc:Loc FieldRespectFsd}" IconSource="{pages:Glyph &#xE7BA;}">
             <ui:FASettingsExpander.Footer>
                 <ToggleSwitch IsChecked="{Binding RespectFsd}" AutomationProperties.Name="{loc:Loc FieldRespectFsd}" />

@@ -94,6 +94,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>如果电池低于百分比则关机</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>如果续航时间低于则关机</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>即时停机操作</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>NUT报告电池电量低(LB)时关闭</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>关闭NUT的FSD信号</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>停机类型</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>延时关机（秒）</value></data>

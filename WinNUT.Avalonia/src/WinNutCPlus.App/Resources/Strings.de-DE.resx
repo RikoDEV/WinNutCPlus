@@ -94,6 +94,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>Herunterfahren, wenn Akkuladung geringer als</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>Herunterfahren, wenn Laufzeit niedriger als (Sek.)</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>Stoppvorgang sofort einleiten</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>Herunterfahren bei LB-Signal (Batterie schwach) des NUT</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>Herunterfahren bei FSD-Signal des NUT</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>Auszuführende Stopp-Aktion</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>Verzögerung vor der Stopp-Aktion (Sek.)</value></data>

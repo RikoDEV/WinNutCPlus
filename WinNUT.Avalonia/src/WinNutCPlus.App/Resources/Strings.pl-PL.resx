@@ -94,6 +94,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>Wyłącz, gdy bateria spadnie poniżej</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>Wyłącz, gdy czas pracy spadnie poniżej (sek.)</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>Natychmiastowe wyłączenie</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>Wyłącz po sygnale LB (niski poziom baterii) z NUT</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>Wyłącz po sygnale FSD z NUT</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>Rodzaj zatrzymania</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>Opóźnienie przed wyłączeniem (sek.)</value></data>

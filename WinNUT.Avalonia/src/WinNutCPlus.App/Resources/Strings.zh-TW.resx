@@ -94,6 +94,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>若電池電量低於百分比數值時停機</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>若備援時間低於秒數時關機</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>立刻執行停機動作</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>接收 LB (電量低) 訊號後關機</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>接收 FSD (強制關機) 訊號後關機</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>停機方式</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>關機前延遲 (秒)</value></data>

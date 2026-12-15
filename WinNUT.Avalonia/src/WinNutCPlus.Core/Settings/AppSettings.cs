@@ -37,7 +37,9 @@ public sealed class AppSettings
     public int PW_BattChrgFloor { get; set; } = 30;
     public int PW_RuntimeFloor { get; set; } = 120;
     public bool PW_Immediate { get; set; }
-    public bool PW_RespectFSD { get; set; }
+    public bool PW_RespectFSD { get; set; } = true;
+    /// <summary>Shut down when on battery and the NUT server reports the LB (low battery) flag.</summary>
+    public bool PW_RespectLB { get; set; } = true;
     public int PW_StopType { get; set; } // 0=Shutdown, 1=Suspend, 2=Hibernate
     public int PW_StopDelaySec { get; set; } = 15;
     public bool PW_UserExtendStopTimer { get; set; }

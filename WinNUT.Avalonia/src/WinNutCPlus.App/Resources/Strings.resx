@@ -112,6 +112,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>Shutdown if battery lower than</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>Shutdown if runtime lower than (sec)</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>Immediate stop action</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>Shutdown when NUT reports Low Battery (LB)</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>Shutdown on Nut's FSD Signal</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>Type of Stop</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>Delay to Shutdown (sec)</value></data>
