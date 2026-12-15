@@ -94,6 +94,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>Arrêter si le niveau de batterie est inférieur à</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>Arrêter si le temps de maintien est inférieur à (secondes)</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>Action d'arrêt Immediate</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>Arrêt sur le signal LB (batterie faible) de NUT</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>Arrêt sur le signal FSD de NUT</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>Type d'Arrêt</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>Temporiser l'Arrêt (sec)</value></data>

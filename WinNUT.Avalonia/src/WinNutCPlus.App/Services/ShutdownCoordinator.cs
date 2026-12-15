@@ -52,24 +52,17 @@ public sealed class ShutdownCoordinator : IDisposable
         if (_device?.UpsData is null || ShutdownPending) return;
 
         var v = _device.UpsData.Value;
-        if (!v.UpsStatus.HasFlag(UpsStates.OB)) return;
-
         var settings = _host.Settings;
-        var chargeUnavailable = v.BattCharge == -1;
-        var runtimeUnavailable = v.BattRuntime == -1;
 
-        if (chargeUnavailable && runtimeUnavailable)
+        if (ShutdownPolicy.ShouldShutdownOnBattery(v.UpsStatus, v.BattCharge, v.BattRuntime,
+                settings.PW_BattChrgFloor, settings.PW_RuntimeFloor, settings.PW_RespectLB, out var reason))
         {
-            _host.LogFile.LogTracing("On battery, but charge and runtime are both unavailable; cannot evaluate shutdown floor.", LogLevel.Warning, this);
-            return;
-        }
-
-        var chargeBelowFloor = !chargeUnavailable && v.BattCharge <= settings.PW_BattChrgFloor;
-        var runtimeBelowFloor = !runtimeUnavailable && v.BattRuntime <= settings.PW_RuntimeFloor;
-
-        if (chargeBelowFloor || runtimeBelowFloor)
-        {
+            _host.LogFile.LogTracing("Shutdown triggered: " + reason, LogLevel.Notice, this);
             RequestShutdown();
+        }
+        else if (reason.Length > 0)
+        {
+            _host.LogFile.LogTracing(reason, LogLevel.Warning, this);
         }
     }
 
@@ -81,7 +74,8 @@ public sealed class ShutdownCoordinator : IDisposable
             RequestShutdown();
         }
 
-        if (newStatuses.HasFlag(UpsStates.OL) && ShutdownPending)
+        var current = device.UpsData?.Value.UpsStatus ?? newStatuses;
+        if (ShutdownPolicy.ShouldCancel(current, newStatuses, ShutdownPending))
         {
             _host.LogFile.LogTracing("UPS returned online during pending shutdown; canceling.", LogLevel.Notice, this);
             CancelShutdown();

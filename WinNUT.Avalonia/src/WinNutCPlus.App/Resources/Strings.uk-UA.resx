@@ -94,6 +94,7 @@
   <data name="FieldBattLimitLoad" xml:space="preserve"><value>Вимкнення, якщо заряд менший</value></data>
   <data name="FieldBattLimitTime" xml:space="preserve"><value>Вимкнення якщо час менший (сек)</value></data>
   <data name="FieldImmediateStop" xml:space="preserve"><value>Негайне вимкнення</value></data>
+  <data name="FieldRespectLb" xml:space="preserve"><value>Вимкнення за сигналом LB (низький заряд) сервера NUT</value></data>
   <data name="FieldRespectFsd" xml:space="preserve"><value>Вимкнення за запитом FSD сервера NUT</value></data>
   <data name="FieldStopType" xml:space="preserve"><value>Тип вимкнення</value></data>
   <data name="FieldDelayToShutdown" xml:space="preserve"><value>Затримка вимкнення (сек)</value></data>
