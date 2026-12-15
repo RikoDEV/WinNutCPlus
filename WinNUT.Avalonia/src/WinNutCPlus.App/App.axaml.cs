@@ -3,8 +3,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Avalonia.Styling;
 using Avalonia.Threading;
+using FluentAvalonia.UI.Controls;
 using WinNutCPlus.App.Localization;
 using WinNutCPlus.App.Services;
 using WinNutCPlus.App.ViewModels;
@@ -19,6 +19,7 @@ public partial class App : Application
     private TrayIcon? _trayIcon;
     private ShutdownWindow? _shutdownWindow;
     private MainWindow? _mainWindow;
+    private TrayFlyoutWindow? _flyout;
 
     /// <summary>Called from a background pipe listener when another launch attempt requests activation.</summary>
     public static void RequestForegroundActivation()
@@ -29,8 +30,7 @@ public partial class App : Application
     }
 
     /// <summary>
-    /// Shows the main window, (re-)establishing it as the desktop lifetime's MainWindow and
-    /// restoring normal close-quits-app behavior. Needed because a window started minimized to
+    /// Shows the main window, (re-)establishing it as the desktop lifetime's MainWindow. Needed because a window started minimized to
     /// tray (see OnFrameworkInitializationCompleted) is never assigned as MainWindow or shown in
     /// the first place, so both must be set up here the first time it's actually requested.
     /// </summary>
@@ -39,7 +39,6 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             desktop.MainWindow ??= mainWindow;
-            desktop.ShutdownMode = ShutdownMode.OnLastWindowClose;
         }
 
         mainWindow.Show();
@@ -59,12 +58,11 @@ public partial class App : Application
             var args = desktop.Args ?? Array.Empty<string>();
             _host = new AppHost(args);
 
-            RequestedThemeVariant = _host.Settings.LG_Theme switch
-            {
-                1 => ThemeVariant.Light,
-                2 => ThemeVariant.Dark,
-                _ => ThemeVariant.Default,
-            };
+            ThemeService.Apply(_host.Settings.LG_Theme);
+
+            // The app quits only when asked to (tray menu, or closing the main window without
+            // close-to-tray). The hidden tray flyout would otherwise keep it alive.
+            desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
             AppDomain.CurrentDomain.UnhandledException += (_, e) => HandleCrash(e.ExceptionObject as Exception);
 
@@ -80,12 +78,8 @@ public partial class App : Application
             {
                 // Skip ever assigning/showing the window instead of showing then hiding it: the
                 // classic desktop lifetime always calls Show() on whatever's assigned to
-                // MainWindow, and hiding it back afterward (whether from Opened or a WindowState
-                // handler) still flashes it visible for a frame first. Stay alive with no window
-                // open — OnExplicitShutdown so it doesn't immediately quit with zero windows
-                // shown — until the user actually asks for one; RestoreMainWindow() assigns
-                // MainWindow and puts ShutdownMode back to normal at that point.
-                desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                // MainWindow, and hiding it back afterward still flashes it visible for a frame.
+                // RestoreMainWindow() assigns it once the user actually asks for it.
                 _trayIcon!.IsVisible = true;
             }
             else
@@ -131,8 +125,7 @@ public partial class App : Application
         window.Show();
     }
 
-    private UpdateStatusWindow? _updateStatusWindow;
-    private UpdateAvailableWindow? _updateAvailableWindow;
+    private FAContentDialog? _updateDialog;
 
     private void SetupUpdateChecker(MainWindowViewModel mainViewModel)
     {
@@ -145,25 +138,39 @@ public partial class App : Application
         }
     }
 
+    /// <summary>Shows an update dialog in the main window, opening the window first if it is in the tray.</summary>
+    private async void ShowUpdateDialog(FAContentDialog dialog)
+    {
+        _updateDialog = dialog;
+        RestoreMainWindow(_mainWindow!);
+        await dialog.ShowAsync(_mainWindow);
+        if (_updateDialog == dialog) _updateDialog = null;
+    }
+
     /// <summary>
-    /// A manual check reports progress and its outcome in a window. Toasts aren't enough there:
+    /// A manual check reports progress and its outcome in a dialog. Toasts aren't enough there:
     /// Windows can suppress them, which makes the button look dead. The startup check stays silent
     /// unless there is an update to offer.
     /// </summary>
     private async Task CheckForUpdatesAsync(bool manual)
     {
-        UpdateStatusWindow? status = null;
+        FAContentDialog? status = null;
         if (manual)
         {
-            if (_updateStatusWindow is not null)
+            // Already checking or showing a result: just bring it into view.
+            if (_updateDialog is not null)
             {
-                _updateStatusWindow.Activate();
+                RestoreMainWindow(_mainWindow!);
                 return;
             }
 
-            status = _updateStatusWindow = new UpdateStatusWindow();
-            status.Closed += (_, _) => _updateStatusWindow = null;
-            status.Show();
+            status = UpdateDialogs.Checking();
+            ShowUpdateDialog(status);
+        }
+
+        void Report(string message, string detail)
+        {
+            if (status is not null) UpdateDialogs.ShowResult(status, message, detail);
         }
 
         var checker = _host!.UpdateChecker;
@@ -175,35 +182,28 @@ public partial class App : Application
         if (result.Error is not null)
         {
             _host.LogFile.LogTracing("Update check failed.", Core.Models.LogLevel.Notice, this);
-            status?.ShowResult(Localize.Get("UpdateCheckFailed"), result.Error.Message);
+            Report(Localize.Get("UpdateCheckFailed"), result.Error.Message);
             return;
         }
 
         if (result.LatestRelease is null || !IsNewerVersion(result.LatestRelease.TagName))
         {
             _host.LogFile.LogTracing("No newer version available.", Core.Models.LogLevel.Notice, this);
-            status?.ShowResult(Localize.Get("UpdateNoneAvailable"), $"WinNutCPlus {CurrentVersion.ToString(3)}");
+            Report(Localize.Get("UpdateNoneAvailable"), $"WinNutCPlus {CurrentVersion.ToString(3)}");
             return;
         }
 
         if (result.LatestReleaseAsset is null)
         {
             _host.LogFile.LogTracing("Latest release has no installer asset.", Core.Models.LogLevel.Error, this);
-            status?.ShowResult(Localize.Get("UpdateCheckFailed"), result.LatestRelease.HtmlUrl);
+            Report(Localize.Get("UpdateCheckFailed"), result.LatestRelease.HtmlUrl);
             return;
         }
 
-        status?.Close();
-
-        if (_updateAvailableWindow is null)
-        {
-            var vm = new UpdateAvailableViewModel(checker, result.LatestRelease, result.LatestReleaseAsset);
-            _updateAvailableWindow = new UpdateAvailableWindow(vm);
-            _updateAvailableWindow.Closed += (_, _) => _updateAvailableWindow = null;
-            _updateAvailableWindow.Show();
-        }
-
-        _updateAvailableWindow.Activate();
+        // Only one content dialog can be open in a window.
+        status?.Hide();
+        var vm = new UpdateAvailableViewModel(checker, result.LatestRelease, result.LatestReleaseAsset);
+        ShowUpdateDialog(UpdateDialogs.Available(vm));
     }
 
     private static Version CurrentVersion =>
@@ -264,7 +264,7 @@ public partial class App : Application
         if (viewModel.IsConnected)
         {
             text += $" ({viewModel.BatteryCharge:0}%)";
-            if (viewModel.BatteryRuntimeText is not ("-" or "unavailable"))
+            if (viewModel.BatteryRuntimeText != "-" && viewModel.BatteryRuntimeText != Localize.Get("RuntimeUnavailable"))
             {
                 text += $" — {viewModel.BatteryRuntimeText}";
             }
@@ -278,6 +278,12 @@ public partial class App : Application
         _trayIcon.ToolTipText = text;
     }
 
+    private void OpenPage(MainWindow mainWindow, string page)
+    {
+        RestoreMainWindow(mainWindow);
+        mainWindow.Navigate(page);
+    }
+
     private void SetupTrayIcon(MainWindow mainWindow, MainWindowViewModel viewModel)
     {
         _trayIcon = new TrayIcon
@@ -287,7 +293,8 @@ public partial class App : Application
             IsVisible = false,
         };
 
-        mainWindow.Icon = IconProvider.BaseAppIcon;
+        // Window.Icon (taskbar) is hidden by FAAppWindow.Icon, which is only its title bar image.
+        ((Window)mainWindow).Icon = IconProvider.BaseAppIcon;
 
         // Required since Avalonia 12.2: a TrayIcon that isn't registered with the application
         // is never added to the notification area.
@@ -306,7 +313,7 @@ public partial class App : Application
         {
             var icon = IconProvider.GetIcon(viewModel.IconIndex);
             _trayIcon!.Icon = icon;
-            mainWindow.Icon = icon;
+            ((Window)mainWindow).Icon = icon;
             UpdateTrayTooltip(viewModel);
             connectItem.IsVisible = !viewModel.IsConnected;
             disconnectItem.IsVisible = viewModel.IsConnected;
@@ -326,7 +333,7 @@ public partial class App : Application
         SyncTrayState();
 
         var settingsItem = new NativeMenuItem(Localize.Get("MenuSettings"));
-        settingsItem.Click += (_, _) => viewModel.OpenPreferencesCommand.Execute(null);
+        settingsItem.Click += (_, _) => OpenPage(mainWindow, "connection");
 
         var updateItem = new NativeMenuItem(Localize.Get("MenuCheckUpdates"));
         updateItem.Click += (_, _) => viewModel.CheckForUpdatesCommand.Execute(null);
@@ -356,7 +363,17 @@ public partial class App : Application
             },
         };
 
-        _trayIcon.Clicked += (_, _) => RestoreMainWindow(mainWindow);
+        _trayIcon.Clicked += (_, _) =>
+        {
+            if (_flyout is null)
+            {
+                _flyout = new TrayFlyoutWindow { DataContext = viewModel };
+                _flyout.OpenRequested += () => RestoreMainWindow(mainWindow);
+                _flyout.SettingsRequested += () => OpenPage(mainWindow, "connection");
+            }
+
+            _flyout.Toggle();
+        };
 
         mainWindow.PropertyChanged += (_, e) =>
         {
@@ -370,11 +387,18 @@ public partial class App : Application
 
         mainWindow.Closing += (_, e) =>
         {
+            // Never hold up Windows shutting down (which this app may itself have requested).
+            if (e.CloseReason is WindowCloseReason.ApplicationShutdown or WindowCloseReason.OSShutdown) return;
+
             if (_host!.Settings.CloseToTray && _host.Settings.MinimizeToTray)
             {
                 e.Cancel = true;
                 mainWindow.Hide();
                 _trayIcon!.IsVisible = true;
+            }
+            else if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                Dispatcher.UIThread.Post(() => desktop.Shutdown());
             }
         };
     }

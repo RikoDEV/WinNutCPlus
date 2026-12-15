@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             xmlns:pages="using:WinNutCPlus.App.Views.Pages"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             x:Class="WinNutCPlus.App.Views.Pages.CalibrationPage"
+             x:DataType="vm:PreferencesViewModel">
+    <StackPanel Spacing="4">
+        <TextBlock Text="{loc:Loc TabCalibration}" Classes="title" Margin="0,0,0,8" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldNominalFrequency}" Description="{loc:Loc DescNominalFrequency}" IconSource="{pages:Glyph &#xE9D9;}">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown Value="{Binding FreqInNominal}" Minimum="50" Maximum="60" FormatString="0" AutomationProperties.Name="{loc:Loc FieldNominalFrequency}" Increment="10" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldInputVoltage}" IconSource="{pages:Glyph &#xE945;}" IsExpanded="True">
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMin}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding VoltInMin}" Minimum="0" Maximum="999" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMin}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMax}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding VoltInMax}" Minimum="0" Maximum="999" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMax}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldInputFrequency}" IconSource="{pages:Glyph &#xE9D9;}" IsExpanded="True">
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMin}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding FreqInMin}" Minimum="0" Maximum="100" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMin}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMax}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding FreqInMax}" Minimum="0" Maximum="100" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMax}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldOutputVoltage}" IconSource="{pages:Glyph &#xE945;}" IsExpanded="True">
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMin}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding VoltOutMin}" Minimum="0" Maximum="999" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMin}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMax}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding VoltOutMax}" Minimum="0" Maximum="999" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMax}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldBatteryVoltage}" IconSource="{pages:Glyph &#xE83F;}" IsExpanded="True">
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMin}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding BattVMin}" Minimum="0" Maximum="999" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMin}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+            <ui:FASettingsExpanderItem Content="{loc:Loc LabelMax}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding BattVMax}" Minimum="0" Maximum="999" FormatString="0" AutomationProperties.Name="{loc:Loc LabelMax}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+    </StackPanel>
+</UserControl>

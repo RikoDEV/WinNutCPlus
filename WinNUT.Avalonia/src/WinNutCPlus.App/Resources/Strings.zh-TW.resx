@@ -144,4 +144,41 @@
   <data name="UpdateNoneAvailable" xml:space="preserve"><value>您已是最新版本</value></data>
   <data name="UpdateCheckFailed" xml:space="preserve"><value>更新檢查失敗</value></data>
   <data name="UpdateChecking" xml:space="preserve"><value>正在檢查更新…</value></data>
+  <data name="NavDashboard" xml:space="preserve"><value>儀表板</value></data>
+  <data name="NavVariables" xml:space="preserve"><value>變數</value></data>
+  <data name="NavGeneral" xml:space="preserve"><value>一般</value></data>
+  <data name="NavAbout" xml:space="preserve"><value>關於</value></data>
+  <data name="SearchSettings" xml:space="preserve"><value>搜尋設定</value></data>
+  <data name="SectionAuthentication" xml:space="preserve"><value>驗證</value></data>
+  <data name="SectionAppearance" xml:space="preserve"><value>外觀</value></data>
+  <data name="SectionStartup" xml:space="preserve"><value>啟動與系統匣</value></data>
+  <data name="SectionLogging" xml:space="preserve"><value>記錄</value></data>
+  <data name="SectionTriggers" xml:space="preserve"><value>何時關機</value></data>
+  <data name="SectionAction" xml:space="preserve"><value>執行動作</value></data>
+  <data name="DescNominalFrequency" xml:space="preserve"><value>市電頻率（Hz，50 或 60）</value></data>
+  <data name="UnitPercent" xml:space="preserve"><value>百分比</value></data>
+  <data name="AboutReportIssue" xml:space="preserve"><value>回報問題</value></data>
+  <data name="ButtonCheckNow" xml:space="preserve"><value>立即檢查</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>有尚未儲存的變更</value></data>
+  <data name="ButtonSave" xml:space="preserve"><value>儲存</value></data>
+  <data name="ButtonDiscard" xml:space="preserve"><value>捨棄</value></data>
+  <data name="VariablesNotConnected" xml:space="preserve"><value>連線到 UPS 後即可瀏覽變數。</value></data>
+  <data name="SectionDevice" xml:space="preserve"><value>裝置</value></data>
+  <data name="ButtonOpenApp" xml:space="preserve"><value>開啟 WinNutCPlus</value></data>
+  <data name="StopTypeShutdown" xml:space="preserve"><value>關機</value></data>
+  <data name="StopTypeSuspend" xml:space="preserve"><value>睡眠</value></data>
+  <data name="StopTypeHibernate" xml:space="preserve"><value>休眠</value></data>
+  <data name="BranchStable" xml:space="preserve"><value>穩定版</value></data>
+  <data name="BranchPreRelease" xml:space="preserve"><value>搶先版</value></data>
+  <data name="LogLevelNotice" xml:space="preserve"><value>通知</value></data>
+  <data name="LogLevelWarning" xml:space="preserve"><value>警告</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>錯誤</value></data>
+  <data name="LogLevelDebug" xml:space="preserve"><value>偵錯</value></data>
+  <data name="ValidationServerAddress" xml:space="preserve"><value>伺服器位址不是有效的 IP 位址或主機名稱。</value></data>
+  <data name="ValidationPort" xml:space="preserve"><value>連接埠必須介於 1 到 65535 之間。</value></data>
+  <data name="ValidationVoltage" xml:space="preserve"><value>電壓校正值必須介於 0 到 999 之間。</value></data>
+  <data name="ValidationPercent" xml:space="preserve"><value>百分比值必須介於 0 到 100 之間。</value></data>
+  <data name="ValidationRuntimeFloor" xml:space="preserve"><value>續航時間下限必須介於 0 到 3600 秒之間。</value></data>
+  <data name="ValidationTimers" xml:space="preserve"><value>延遲與寬限計時器必須介於 1 到 3600 秒之間。</value></data>
+  <data name="RuntimeUnavailable" xml:space="preserve"><value>無法使用</value></data>
 </root>

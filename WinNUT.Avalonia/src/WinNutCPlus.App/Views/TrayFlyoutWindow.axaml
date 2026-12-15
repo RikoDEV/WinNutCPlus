@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:WinNutCPlus.App.Localization"
+        xmlns:vm="using:WinNutCPlus.App.ViewModels"
+        x:Class="WinNutCPlus.App.Views.TrayFlyoutWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="WinNutCPlus"
+        Width="320" SizeToContent="Height" CanResize="False"
+        WindowDecorations="None"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        TransparencyLevelHint="Mica"
+        Background="Transparent">
+    <Panel>
+        <Border Name="SolidSurface" CornerRadius="{DynamicResource OverlayCornerRadius}"
+                Background="{DynamicResource SolidBackgroundFillColorBaseBrush}" />
+        <Border CornerRadius="{DynamicResource OverlayCornerRadius}" BorderThickness="1"
+                BorderBrush="{DynamicResource SurfaceStrokeColorDefaultBrush}" Padding="12">
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto" Margin="4,0,0,4">
+                    <TextBlock Text="WinNutCPlus" Classes="subtitle" VerticalAlignment="Center" />
+                    <Button Name="SettingsButton" Grid.Column="1" Classes="subtle"
+                            ToolTip.Tip="{loc:Loc MenuSettings}" AutomationProperties.Name="{loc:Loc MenuSettings}">
+                        <TextBlock Classes="glyph" Text="&#xE713;" />
+                    </Button>
+                </Grid>
+
+                <Border Classes="card">
+                    <StackPanel Spacing="10">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Ellipse Width="10" Height="10" Fill="{Binding StatusPillBrush}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding StatusText}" Classes="bodyStrong" TextWrapping="Wrap" />
+                        </Grid>
+                        <StackPanel Spacing="4" IsVisible="{Binding IsConnected}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="{loc:Loc GaugeBattery}" Classes="caption secondary" />
+                                <TextBlock Grid.Column="1" Text="{Binding BatteryCharge, StringFormat='{}{0:0}%'}" Classes="caption" />
+                            </Grid>
+                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding BatteryCharge}" MinWidth="0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" IsVisible="{Binding IsConnected}">
+                    <Border Classes="card" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="{Binding BatteryRuntimeText}" Classes="bodyStrong" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{loc:Loc MainLabelBatteryRuntime}" Classes="caption secondary" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Classes="card" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Load, StringFormat='{}{0:0}%'}" Classes="bodyStrong" />
+                            <TextBlock Text="{loc:Loc GaugeLoadPower}" Classes="caption secondary" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Classes="card" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="{Binding InputVoltage, StringFormat='{}{0:0} V'}" Classes="bodyStrong" />
+                            <TextBlock Text="{loc:Loc GaugeInputV}" Classes="caption secondary" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Button Name="OpenButton" Classes="accent" Content="{loc:Loc ButtonOpenApp}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                <Button Content="{loc:Loc ButtonConnect}" Command="{Binding ConnectCommand}" IsVisible="{Binding !IsConnected}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                <Button Content="{loc:Loc ButtonDisconnect}" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Panel>
+</Window>

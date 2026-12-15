@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Avalonia.Controls;
+using FluentAvalonia.UI.Windowing;
 using WinNutCPlus.App.ViewModels;
 
 namespace WinNutCPlus.App.Views;
@@ -10,13 +11,14 @@ namespace WinNutCPlus.App.Views;
 /// clicks "shut down now", or the coordinator cancels the pending shutdown (UPS came back
 /// online), all of which go through <see cref="AllowClose"/>.
 /// </summary>
-public partial class ShutdownWindow : Window
+public partial class ShutdownWindow : FAAppWindow
 {
     private bool _allowClose;
 
     public ShutdownWindow()
     {
         InitializeComponent();
+        FluentWindow.Setup(this);
         Closing += OnClosing;
         Opened += (_, _) => AlertUser();
     }

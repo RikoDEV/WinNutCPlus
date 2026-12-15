@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:WinNutCPlus.App.Controls"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             x:Class="WinNutCPlus.App.Views.Pages.DashboardPage"
+             x:DataType="vm:MainWindowViewModel">
+    <StackPanel Spacing="8">
+        <TextBlock Text="{loc:Loc NavDashboard}" Classes="title" Margin="0,0,0,8" />
+
+        <!-- Connection status and device -->
+        <Border Classes="card">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                <Ellipse Width="12" Height="12" Fill="{Binding StatusPillBrush}" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding StatusText}" Classes="bodyStrong" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsConnected}">
+                        <TextBlock Text="{Binding Manufacturer}" Classes="caption secondary" />
+                        <TextBlock Text="{Binding Model}" Classes="caption secondary" />
+                    </StackPanel>
+                </StackPanel>
+                <Button Grid.Column="2" Classes="accent" Content="{loc:Loc ButtonConnect}" Command="{Binding ConnectCommand}" IsVisible="{Binding !IsConnected}" />
+                <Button Grid.Column="2" Content="{loc:Loc ButtonDisconnect}" Command="{Binding DisconnectCommand}" IsVisible="{Binding IsConnected}" />
+            </Grid>
+        </Border>
+
+        <!-- Headline figures -->
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Border Classes="card">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{loc:Loc GaugeBattery}" Classes="caption secondary" />
+                    <TextBlock Text="{Binding BatteryCharge, StringFormat='{}{0:0}%'}" Classes="title" />
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding BatteryCharge}" MinWidth="0" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="card">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{loc:Loc MainLabelBatteryRuntime}" Classes="caption secondary" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding BatteryRuntimeText}" Classes="title" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Classes="card">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="{loc:Loc GaugeLoadPower}" Classes="caption secondary" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Load, StringFormat='{}{0:0}%'}" Classes="title" />
+                    <TextBlock Text="{Binding OutputPower, StringFormat='{}{0:0} W'}" Classes="caption secondary" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <TextBlock Text="{loc:Loc MainSectionLiveReadings}" Classes="section" />
+        <Border Classes="card">
+            <WrapPanel HorizontalAlignment="Center">
+                <c:UpsGaugeControl Label="{loc:Loc GaugeInputV}" Value="{Binding InputVoltage}" Unit="V"
+                                   MinValue="{Binding InVMin}" MaxValue="{Binding InVMax}" />
+                <c:UpsGaugeControl Label="{loc:Loc GaugeInputHz}" Value="{Binding InputFrequency}" Unit="Hz"
+                                   MinValue="{Binding InFMin}" MaxValue="{Binding InFMax}" />
+                <c:UpsGaugeControl Label="{loc:Loc GaugeOutputV}" Value="{Binding OutputVoltage}" Unit="V"
+                                   MinValue="{Binding OutVMin}" MaxValue="{Binding OutVMax}" />
+                <c:UpsGaugeControl Label="{loc:Loc GaugeBatteryV}" Value="{Binding BatteryVoltage}" Unit="V"
+                                   MinValue="{Binding BattVMin}" MaxValue="{Binding BattVMax}" />
+            </WrapPanel>
+        </Border>
+
+        <TextBlock Text="{loc:Loc MainSectionHistory}" Classes="section" />
+        <Border Classes="card">
+            <StackPanel Spacing="12">
+                <WrapPanel ItemSpacing="16">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse Width="8" Height="8" Fill="#4CA0F5" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:Loc GaugeLoadPower}" Classes="caption secondary" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse Width="8" Height="8" Fill="#22C55E" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:Loc GaugeBattery}" Classes="caption secondary" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Ellipse Width="8" Height="8" Fill="#F59E0B" VerticalAlignment="Center" />
+                        <TextBlock Text="{loc:Loc GaugeInputV}" Classes="caption secondary" />
+                    </StackPanel>
+                </WrapPanel>
+                <c:UpsHistoryChartControl Height="180" Samples="{Binding History}" InVMin="{Binding InVMin}" InVMax="{Binding InVMax}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

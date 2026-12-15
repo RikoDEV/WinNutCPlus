@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:loc="using:WinNutCPlus.App.Localization"
+             xmlns:pages="using:WinNutCPlus.App.Views.Pages"
+             xmlns:vm="using:WinNutCPlus.App.ViewModels"
+             x:Class="WinNutCPlus.App.Views.Pages.ShutdownPage"
+             x:DataType="vm:PreferencesViewModel">
+    <StackPanel Spacing="4">
+        <TextBlock Text="{loc:Loc TabShutdown}" Classes="title" Margin="0,0,0,8" />
+        <TextBlock Text="{loc:Loc SectionTriggers}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldBattLimitLoad}" Description="{loc:Loc UnitPercent}" IconSource="{pages:Glyph &#xE83F;}">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown Value="{Binding BattChargeFloor}" Minimum="0" Maximum="100" FormatString="0" AutomationProperties.Name="{loc:Loc FieldBattLimitLoad}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldBattLimitTime}" IconSource="{pages:Glyph &#xE916;}">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown Value="{Binding RuntimeFloorSec}" Minimum="0" Maximum="3600" FormatString="0" AutomationProperties.Name="{loc:Loc FieldBattLimitTime}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldRespectFsd}" IconSource="{pages:Glyph &#xE7BA;}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding RespectFsd}" AutomationProperties.Name="{loc:Loc FieldRespectFsd}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <TextBlock Text="{loc:Loc SectionAction}" Classes="section" />
+        <ui:FASettingsExpander Header="{loc:Loc FieldStopType}" IconSource="{pages:Glyph &#xE7E8;}">
+            <ui:FASettingsExpander.Footer>
+                <ComboBox SelectedIndex="{Binding StopType}" AutomationProperties.Name="{loc:Loc FieldStopType}"><ComboBoxItem Content="{loc:Loc StopTypeShutdown}" /><ComboBoxItem Content="{loc:Loc StopTypeSuspend}" /><ComboBoxItem Content="{loc:Loc StopTypeHibernate}" /></ComboBox>
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldImmediateStop}" IconSource="{pages:Glyph &#xE945;}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding ImmediateStop}" AutomationProperties.Name="{loc:Loc FieldImmediateStop}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldDelayToShutdown}" IconSource="{pages:Glyph &#xE823;}" IsEnabled="{Binding !ImmediateStop}">
+            <ui:FASettingsExpander.Footer>
+                <NumericUpDown Value="{Binding StopDelaySec}" Minimum="1" Maximum="3600" FormatString="0" AutomationProperties.Name="{loc:Loc FieldDelayToShutdown}" />
+            </ui:FASettingsExpander.Footer>
+        </ui:FASettingsExpander>
+        <ui:FASettingsExpander Header="{loc:Loc FieldAllowExtendedTime}" IconSource="{pages:Glyph &#xE710;}" IsExpanded="True" IsEnabled="{Binding !ImmediateStop}">
+            <ui:FASettingsExpander.Footer>
+                <ToggleSwitch IsChecked="{Binding UserExtendStopTimer}" AutomationProperties.Name="{loc:Loc FieldAllowExtendedTime}" />
+            </ui:FASettingsExpander.Footer>
+            <ui:FASettingsExpanderItem Content="{loc:Loc FieldGraceTime}" IsEnabled="{Binding UserExtendStopTimer}">
+                <ui:FASettingsExpanderItem.Footer>
+                    <NumericUpDown Value="{Binding ExtendDelaySec}" Minimum="1" Maximum="3600" FormatString="0" AutomationProperties.Name="{loc:Loc FieldGraceTime}" />
+                </ui:FASettingsExpanderItem.Footer>
+            </ui:FASettingsExpanderItem>
+        </ui:FASettingsExpander>
+    </StackPanel>
+</UserControl>

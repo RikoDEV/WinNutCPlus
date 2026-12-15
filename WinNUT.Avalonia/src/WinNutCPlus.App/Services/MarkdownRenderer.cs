@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
-using Avalonia.Layout;
 using Avalonia.Media;
 
 namespace WinNutCPlus.App.Services;
@@ -88,10 +87,11 @@ public static class MarkdownRenderer
     private static Control BuildListItem(string marker, string text, int indentChars, IBrush textBrush,
         IBrush secondaryBrush, IBrush accentBrush)
     {
-        var row = new StackPanel
+        // A grid, not a horizontal stack: a stack gives its children unlimited width, so they never wrap.
+        var row = new Grid
         {
-            Orientation = Orientation.Horizontal,
-            Spacing = 6,
+            ColumnDefinitions = new ColumnDefinitions("Auto,*"),
+            ColumnSpacing = 6,
             Margin = new Avalonia.Thickness(10 + indentChars * 7, 0, 0, 0),
         };
 
@@ -99,6 +99,7 @@ public static class MarkdownRenderer
 
         var tb = new TextBlock { FontSize = 13, Foreground = textBrush, TextWrapping = TextWrapping.Wrap };
         AppendInlines(tb, text, textBrush, secondaryBrush, accentBrush);
+        Grid.SetColumn(tb, 1);
         row.Children.Add(tb);
 
         return row;

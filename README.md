@@ -18,7 +18,7 @@ WinNutCPlus is a modern Windows desktop client for connecting to a [Network UPS 
 1. Get the [latest release](https://github.com/RikoDEV/WinNutCPlus/releases)
 2. Run the installer and follow the prompts
 3. If you have an existing WinNUT-Client install, your settings are imported automatically on first launch
-4. Start WinNutCPlus and configure your NUT server connection in Preferences
+4. Start WinNutCPlus and configure your NUT server on the Connection page, then press Save
 
 ## Synology NAS
 

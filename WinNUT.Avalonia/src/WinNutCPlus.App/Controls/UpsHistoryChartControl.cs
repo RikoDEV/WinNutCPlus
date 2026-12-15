@@ -43,13 +43,13 @@ public sealed class UpsHistoryChartControl : Control
         set => SetValue(InVMaxProperty, value);
     }
 
-    private static readonly Color LoadColor = Color.Parse("#4F7CFF");
+    private static readonly Color LoadColor = Color.Parse("#4CA0F5");
     private static readonly Color BatteryColor = Color.Parse("#22C55E");
     private static readonly Color InputVoltageColor = Color.Parse("#F59E0B");
 
     static UpsHistoryChartControl()
     {
-        AffectsRender<UpsHistoryChartControl>(SamplesProperty, InVMinProperty, InVMaxProperty, BoundsProperty);
+        AffectsRender<UpsHistoryChartControl>(SamplesProperty, InVMinProperty, InVMaxProperty, BoundsProperty, ThemeVariantScope.ActualThemeVariantProperty);
     }
 
     private int? _hoverIndex;
@@ -94,7 +94,7 @@ public sealed class UpsHistoryChartControl : Control
         var height = Bounds.Height;
         if (width <= 0 || height <= 0) return;
 
-        var gridBrush = GetBrush("SurfaceBorderBrush", new Color(255, 60, 62, 68));
+        var gridBrush = GetBrush("DividerStrokeColorDefaultBrush", new Color(255, 60, 62, 68));
         DrawGridLines(context, width, height, gridBrush);
 
         var samples = Samples;
@@ -188,10 +188,10 @@ public sealed class UpsHistoryChartControl : Control
         var x = samples.Count == 1 ? width : width * index / (samples.Count - 1);
         var sample = samples[index];
 
-        var crosshairBrush = GetBrush("TextSecondaryBrush", Color.Parse("#9AA0A8"));
+        var crosshairBrush = GetBrush("TextFillColorSecondaryBrush", Color.Parse("#9AA0A8"));
         context.DrawLine(new Pen(crosshairBrush, 1, dashStyle: DashStyle.Dash), new Point(x, topInset), new Point(x, height - bottomInset));
 
-        var surfaceBrush = GetBrush("SurfaceBgBrush", Color.Parse("#212226"));
+        var surfaceBrush = GetBrush("SolidBackgroundFillColorBaseBrush", Color.Parse("#212226"));
         foreach (var (color, fraction) in new[]
                  {
                      (LoadColor, loadFraction(sample)),
@@ -216,7 +216,7 @@ public sealed class UpsHistoryChartControl : Control
             $"{Localization.Localize.Get("GaugeInputV")}: {sample.InputVoltage:0.0} V",
         };
 
-        var textBrush = GetBrush("TextPrimaryBrush", Colors.White);
+        var textBrush = GetBrush("TextFillColorPrimaryBrush", Colors.White);
         var formatted = new FormattedText[lines.Length];
         double boxWidth = 0;
         double boxHeight = 8;
@@ -235,8 +235,8 @@ public sealed class UpsHistoryChartControl : Control
         boxX = Math.Clamp(boxX, 0, Math.Max(0, width - boxWidth));
         const double boxY = 4;
 
-        var bgBrush = GetBrush("SurfaceBgBrush", Color.Parse("#212226"));
-        var borderBrush = GetBrush("SurfaceBorderBrush", Color.Parse("#33353B"));
+        var bgBrush = GetBrush("SolidBackgroundFillColorBaseBrush", Color.Parse("#212226"));
+        var borderBrush = GetBrush("DividerStrokeColorDefaultBrush", Color.Parse("#33353B"));
         context.DrawRectangle(bgBrush, new Pen(borderBrush, 1), new RoundedRect(new Rect(boxX, boxY, boxWidth, boxHeight), 6));
 
         var textY = boxY + 4;
@@ -263,13 +263,13 @@ public sealed class UpsHistoryChartControl : Control
             Localization.Localize.Get("MainHistoryCollecting"),
             System.Globalization.CultureInfo.InvariantCulture,
             FlowDirection.LeftToRight, Typeface.Default, 12,
-            GetBrush("TextSecondaryBrush", Color.Parse("#9AA0A8")));
+            GetBrush("TextFillColorSecondaryBrush", Color.Parse("#9AA0A8")));
         context.DrawText(text, new Point((width - text.Width) / 2, (height - text.Height) / 2));
     }
 
     private IBrush GetBrush(string resourceKey, Color fallback)
     {
-        if (this.TryFindResource(resourceKey, out var value) && value is IBrush brush)
+        if (this.TryFindResource(resourceKey, ActualThemeVariant, out var value) && value is IBrush brush)
         {
             return brush;
         }
